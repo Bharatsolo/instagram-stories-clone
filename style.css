@@ -1,0 +1,316 @@
+:root {
+    --story-duration: 5s;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #fafafa;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* Stories Tray */
+.stories-container {
+    display: flex;
+    padding: 16px;
+    gap: 16px;
+    overflow-x: auto;
+    border-bottom: 1px solid #dbdbdb;
+    background-color: #fff;
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+}
+
+/* Hide scrollbar */
+.stories-container::-webkit-scrollbar {
+    display: none;
+}
+
+.story-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    text-align: center;
+}
+
+.story-avatar {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+}
+
+.story-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    object-fit: cover;
+}
+
+.story-item .username {
+    font-size: 12px;
+    margin-top: 4px;
+    color: #262626;
+}
+
+/* Story Viewer Modal */
+.story-viewer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: none; /* Initially hidden */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.story-viewer.active {
+    display: flex;
+    opacity: 1;
+}
+
+.story-content {
+    position: relative; /* <--- IMPORTANT: This needs to be relative */
+    width: 100%;
+    height: 100%;
+    max-width: 450px; /* Typical mobile width */
+    max-height: 800px;
+    background-color: #1a1a1a;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Progress Bars */
+.progress-bars {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    display: flex;
+    gap: 4px;
+    height: 3px;
+    z-index: 10;
+}
+
+.progress-bar {
+    flex: 1;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(to right, #d9317a, #f58529, #feda77);
+}
+
+.progress-bar-fill.active {
+    animation: fillProgress var(--story-duration) linear forwards;
+}
+
+@keyframes fillProgress {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+/* Header */
+.story-header {
+    position: absolute;
+    top: 20px;
+    left: 16px;
+    display: flex;
+    align-items: center;
+    color: #fff;
+    z-index: 10;
+}
+
+.story-header .user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.story-header .username {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Updated Close Button Styling */
+.close-btn {
+    position: absolute; /* Position it relative to the story-content */
+    top: 16px;          /* Adjust top position */
+    right: 16px;        /* Adjust right position */
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 30px;
+    cursor: pointer;
+    z-index: 10;
+    line-height: 1; /* Helps with vertical alignment of the 'x' character */
+    padding: 0; /* Remove default button padding */
+}
+
+/* In your style.css file */
+
+.story-content {
+    position: relative; /* This is the positioning parent */
+    width: 100%;
+    height: 100%;
+    max-width: 450px;
+    max-height: 800px;
+    background-color: #1a1a1a;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.close-btn {
+    position: absolute; /* Positions relative to story-content */
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 30px;
+    cursor: pointer;
+    z-index: 10; /* Make sure it's on top of other elements */
+    line-height: 1;
+    padding: 0;
+}
+
+
+/* Story Image and Loader */
+.story-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.story-image.loaded {
+    opacity: 1;
+}
+
+.loader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid #fff;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    display: none; /* Initially hidden */
+}
+
+.loader.active {
+    display: block;
+}
+
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Add this new CSS to the end of your style.css file */
+
+.story-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 10;
+    box-sizing: border-box; /* Ensures padding is included in the width */
+}
+
+.story-footer input {
+    flex-grow: 1; /* Allows the input to take up available space */
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    padding: 10px 16px;
+    color: #fff;
+    font-size: 14px;
+}
+
+.story-footer input::placeholder {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.like-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.like-btn svg {
+    fill: #fff; /* Makes the heart icon white */
+    transition: transform 0.2s ease;
+}
+
+.like-btn:hover svg {
+    transform: scale(1.15); /* Adds a nice hover effect */
+}
+
+/* Add this to the end of your style.css */
+
+/* Keyframes for the "pop" animation */
+@keyframes like-animation {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Style for when the button has the 'liked' class */
+.like-btn.liked svg {
+  fill: #ff3040; /* Instagram's like red */
+  animation: like-animation 0.3s ease;
+}
+
+
+
+/* Navigation */
+.story-nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    z-index: 5;
+}
+
+.nav-prev {
+    width: 30%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.nav-next {
+    width: 70%;
+    height: 100%;
+    cursor: pointer;
+}
